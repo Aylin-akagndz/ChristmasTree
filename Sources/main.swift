@@ -1,4 +1,5 @@
 import AppKit
+import ServiceManagement
 
 // Pixel boyutları
 let P: CGFloat = 6        // ağaç pikseli
@@ -342,11 +343,29 @@ final class PetView: NSView {
         let menu = NSMenu()
         menu.addItem(withTitle: "Karı Silkele", action: #selector(menuShake), keyEquivalent: "").target = self
         menu.addItem(withTitle: "Sağ Alta Geri Dön", action: #selector(menuReset), keyEquivalent: "").target = self
+        if #available(macOS 13.0, *) {
+            let item = NSMenuItem(title: "Açılışta Başlat", action: #selector(toggleLaunchAtLogin), keyEquivalent: "")
+            item.target = self
+            item.state = SMAppService.mainApp.status == .enabled ? .on : .off
+            menu.addItem(item)
+        }
         menu.addItem(.separator())
         menu.addItem(withTitle: "Çıkış", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
         NSMenu.popUpContextMenu(menu, with: event, for: self)
     }
     @objc func menuShake() { shakeOff() }
+    // Mac açılınca ağacın kendiliğinden başlaması (Giriş Öğeleri)
+    @objc func toggleLaunchAtLogin() {
+        guard #available(macOS 13.0, *) else { return }
+        let service = SMAppService.mainApp
+        do {
+            if service.status == .enabled { try service.unregister() } else { try service.register() }
+        } catch {
+            let alert = NSAlert(error: error)
+            alert.informativeText = "Sistem Ayarları → Genel → Giriş Öğeleri'nden elle de ekleyebilirsin."
+            alert.runModal()
+        }
+    }
     @objc func menuReset() { (NSApp.delegate as? AppDelegate)?.placeBottomRight() }
 }
 

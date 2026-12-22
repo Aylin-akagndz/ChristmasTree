@@ -14,7 +14,7 @@ Tıklayınca ağaç sallanır ve karlar yere dökülür; sonra yağan karla yeni
 - Tıklayınca kar tanecikleri yerçekimiyle düşer (basit parçacık fiziği)
 - Gökten yağan kar, ağacın basamaklarında sütun sütun yeniden birikir (heightmap)
 - Renkli ampuller ve yıldız yanıp söner
-- Sürükleyerek taşınabilir; sağ tık menüsünde *Karı Silkele*, *Sağ Alta Geri Dön* ve *Çıkış* var
+- Sürükleyerek taşınabilir; sağ tık menüsünde *Karı Silkele*, *Sağ Alta Geri Dön*, *Açılışta Başlat* ve *Çıkış* var
 - Pil dostu: ağaç sakinken saniyede 4 kare, hareket varken 30 kare çizer; ekran uyuyunca durur (boştayken ~%1–2 CPU)
 
 ## Kurulum
@@ -25,7 +25,8 @@ Gereken: macOS 11 veya üstü, Xcode Command Line Tools (`xcode-select --install
 git clone https://github.com/Aylin-akagndz/ChristmasTree.git
 cd ChristmasTree
 ./build.sh
-open build/ChristmasTree.app
+ditto build/ChristmasTree.app ~/Applications/ChristmasTree.app
+open ~/Applications/ChristmasTree.app
 ```
 
 `build.sh`, uygulamayı hem Apple Silicon hem Intel Mac'lerde çalışacak şekilde (universal) derler.
@@ -33,8 +34,8 @@ open build/ChristmasTree.app
 > Uygulama Apple Developer ID ile imzalı olmadığı için başka bir Mac'e kopyalandığında macOS uyarı verebilir.
 > Kendin derlediğinde bu sorun olmaz.
 
-**Kaldırmak için:** ağaca sağ tıkla → *Çıkış*, sonra `ChristmasTree.app`'i sil.
-**Açılışta başlasın istersen:** Sistem Ayarları → Genel → Giriş Öğeleri'ne ekle.
+**Kaldırmak için:** ağaca sağ tıkla → *Çıkış*, sonra `~/Applications/ChristmasTree.app`'i sil.
+**Açılışta başlasın istersen:** ağaca sağ tıkla → *Açılışta Başlat* (macOS 13+). Uygulamanın Applications klasöründe durması gerekir.
 
 ## Nasıl çalışıyor?
 
